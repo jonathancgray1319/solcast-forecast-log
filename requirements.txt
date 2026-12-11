@@ -1,0 +1,3 @@
+alphaessopenapi>=0.0.21   # optional - only used for the read-only AlphaESS actuals
+aiohttp
+voluptuous

@@ -1,0 +1,20 @@
+# Solcast forecast logger - settings (no secrets in this file)
+
+[site]
+latitude  = -27.736
+longitude = 152.994
+timezone  = "Australia/Brisbane"
+
+[array]
+kwp                    = 10.0    # DC panel capacity
+tilt_deg               = 22
+azimuth_from_north_deg = 325     # compass bearing the panels face (Solcast's +35 = 35 deg west of north)
+inverter_ac_limit_kw   = 8.0     # SolaX X3-PRO-8K-G2 - output above this is clipped
+performance_ratio      = 0.80    # only used for the Open-Meteo comparison estimate
+
+[logging]
+lead_days              = 2       # log tomorrow (lead 1) and the day after (lead 2)
+half_hourly            = true    # also keep every 30-min forecast value for tomorrow
+solcast_estimated_actuals = true # 1 extra Solcast call/night: Solcast's satellite estimate of what you actually made
+openmeteo              = true    # free second opinion, no key needed
+alphaess_actuals       = true    # read-only daily PV from AlphaESS, only if the AlphaESS secrets are set
