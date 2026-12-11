@@ -1,0 +1,3 @@
+run_date,run_time,target_date,lead_days,solcast_p10_kwh,solcast_p50_kwh,solcast_p90_kwh,solcast_p10_unclipped_kwh,solcast_p50_unclipped_kwh,solcast_p90_unclipped_kwh,solcast_peak_p50_kw,solcast_slots,openmeteo_kwh
+2026-12-11,11:10,2026-12-12,1,40.81,50.65,51.68,40.81,50.65,51.68,6.57,48,51.73
+2026-12-11,11:10,2026-12-13,2,27.89,48.66,52.22,27.89,48.66,52.22,6.6,48,49.97
