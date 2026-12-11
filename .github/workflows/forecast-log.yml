@@ -1,0 +1,41 @@
+name: Solcast forecast log
+
+on:
+  schedule:
+    # GitHub cron is UTC. Brisbane is UTC+10 all year. 11:00 UTC = 9:00 pm Brisbane (often starts a bit late).
+    - cron: "0 11 * * *"
+  workflow_dispatch:         # "Run workflow" button for testing
+
+permissions:
+  contents: write            # lets the job commit the data/ files back to the repo
+
+concurrency:
+  group: forecast-log
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Log forecast
+        env:
+          SOLCAST_API_KEY: ${{ secrets.SOLCAST_API_KEY }}
+          SOLCAST_RESOURCE_IDS: ${{ secrets.SOLCAST_RESOURCE_IDS }}
+          ALPHAESS_APP_ID: ${{ secrets.ALPHAESS_APP_ID }}
+          ALPHAESS_APP_SECRET: ${{ secrets.ALPHAESS_APP_SECRET }}
+          ALPHAESS_SYS_SN: ${{ secrets.ALPHAESS_SYS_SN }}
+        run: python forecast_logger.py
+      - name: Save data
+        if: always()
+        run: |
+          git config user.name "forecast-log-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -d data ]; then git add data; fi
+          git commit -m "forecast log $(TZ=Australia/Brisbane date +%F)" || true
+          git push || true
